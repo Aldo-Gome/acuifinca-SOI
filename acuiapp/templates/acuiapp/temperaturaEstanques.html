@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Temperatura de estanques</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9fafb;
+      padding: 40px 20px;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    h2 {
+      color: #00796b;
+      margin-bottom: 30px;
+      font-weight: 700;
+      font-size: 28px;
+    }
+    table {
+      width: 100%;
+      max-width: 700px;
+      border-collapse: collapse;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+    }
+    th, td {
+      padding: 15px 20px;
+      text-align: center;
+      font-weight: 600;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #004d40;
+      color: #e0f2f1;
+      font-size: 16px;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    tr:nth-child(even) {
+      background-color: #f1f8f7;
+    }
+    td {
+      font-weight: 500;
+      font-size: 15px;
+      color: #004d40;
+    }
+    /* Alerta styling */
+    td.alerta-true {
+      color: #d32f2f;
+      font-weight: 700;
+    }
+    td.alerta-false {
+      color: #388e3c;
+      font-weight: 700;
+    }
+    a.back-link {
+      margin-top: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #00796b;
+      transition: color 0.3s ease;
+    }
+    a.back-link:hover {
+      color: #004d40;
+      text-decoration: underline;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      table, th, td {
+        font-size: 14px;
+      }
+      th, td {
+        padding: 12px 10px;
+      }
+      h2 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>Temperatura de estanques</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Estanque</th>
+        <th>Temperatura actual</th>
+        <th>Rango ideal</th>
+        <th>Alerta</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for dato in datos %}
+      <tr>
+        <td>{{ dato.nombre }}</td>
+        <td>{{ dato.actual }} °C</td>
+        <td>{{ dato.rango }}</td>
+        <td class="alerta-{{ dato.alerta|yesno:'true,false' }}">
+          {% if dato.alerta %}
+            Fuera del rango ideal
+          {% else %}
+            Dentro del rango
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a href="{% url 'menuPrincipal' %}" class="back-link">← Volver al menú</a>
+</body>
+</html>
+

@@ -1,0 +1,160 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrar Muerte de Pez - Acuifinca</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      color: #01579b;
+    }
+    .section-title {
+      color: #0277bd;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px #81d4fa;
+    }
+    .card-custom {
+      background-color: #ffffffcc;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      padding: 30px;
+      max-width: 500px;
+      margin: 0 auto 40px;
+    }
+    .form-label {
+      font-weight: 600;
+      margin-top: 15px;
+      color: #0288d1;
+    }
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #4dd0e1;
+      background: #e0f7fa;
+    }
+    .btn-custom {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background-color: #0288d1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .btn-custom:hover {
+      background-color: #01579b;
+    }
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .table-custom {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-top: 30px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .table-custom th, .table-custom td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #b3e5fc;
+      text-align: left;
+    }
+    .table-custom th {
+      background-color: #4fc3f7;
+      color: #01579b;
+    }
+    .table-custom tr:hover {
+      background-color: #e1f5fe;
+    }
+    .volver {
+      display: block;
+      margin-top: 40px;
+      text-align: center;
+      font-weight: bold;
+      color: #0288d1;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    .volver:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container py-5">
+    <h2 class="text-center mb-4 section-title">Registrar Muerte de Pez</h2>
+
+    <div class="card card-custom">
+      <form method="post">
+        {% csrf_token %}
+        <label for="pezId" class="form-label">Selecciona un pez:</label>
+        <select name="pezId" id="pezId" required>
+          <option value="" disabled selected>-- Elige un pez --</option>
+          {% for pez in peces %}
+            <option value="{{ pez.id }}">{{ pez.especie }} - {{ pez.estanque.nombre }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="motivo" class="form-label">Motivo de la muerte:</label>
+        <select name="motivo" id="motivo" required>
+          <option value="" disabled selected>-- Selecciona motivo --</option>
+          {% for clave, valor in motivos.items %}
+            <option value="{{ clave }}">{{ valor }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit" class="btn btn-custom">Registrar</button>
+      </form>
+
+      {% if error %}
+        <div class="error">{{ error }}</div>
+      {% endif %}
+    </div>
+
+    <h2 class="text-center mt-5 section-title">Historial de Peces Muertos</h2>
+
+    {% if muertos %}
+      <div class="table-responsive">
+        <table class="table table-custom">
+          <thead>
+            <tr>
+              <th>Especie</th>
+              <th>Estanque</th>
+              <th>Fecha de Muerte</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for registro in muertos %}
+              <tr>
+                <td>{{ registro.pez.especie }}</td>
+                <td>{{ registro.pez.estanque.nombre }}</td>
+                <td>{{ registro.fechaMuerte|date:"d M Y H:i" }}</td>
+                <td>{{ registro.motivo }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="text-muted text-center">No hay peces muertos registrados.</p>
+    {% endif %}
+
+    <a href="{% url 'menuPrincipal' %}" class="volver">← Volver al Menú</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+<form method="POST">
+    {% csrf_token %}
+    <label>Selecciona pez muerto:</label>
+    <select name="pezId" required>
+        <option value="">-- Selecciona --</option>
+        {% for pez in peces %}
+        <option value="{{ pez.id }}">{{ pez.especie }} (ID {{ pez.id }})</option>
+        {% endfor %}
+    </select>
+
+    <label>Motivo de la muerte:</label>
+    <textarea name="motivo" required></textarea>
+
+    <button type="submit">Registrar motivo</button>
+
+    {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+</form>

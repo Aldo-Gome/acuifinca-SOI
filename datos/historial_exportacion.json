@@ -1,0 +1,98 @@
+[
+    {
+        "especie": "Esturion",
+        "cantidad": 1,
+        "destino": "unah",
+        "fecha": "2025-08-09 02:55:10"
+    },
+    {
+        "especie": "Arapaima",
+        "cantidad": 1,
+        "destino": "FincaSur",
+        "fecha": "2025-08-09 02:47:05"
+    },
+    {
+        "especie": "bargo",
+        "cantidad": 1,
+        "destino": "JJJ",
+        "fecha": "2025-08-09 00:50:41"
+    },
+    {
+        "especie": "bargo",
+        "cantidad": 1,
+        "destino": "JJJ",
+        "fecha": "2025-08-09 00:49:51"
+    },
+    {
+        "especie": "bargo",
+        "cantidad": 1,
+        "destino": "Finca SUr",
+        "fecha": "2025-08-09 00:41:14"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "istoca",
+        "fecha": "2025-08-08 20:42:26"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "Finca SUr",
+        "fecha": "2025-08-08 18:22:38"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "uuu",
+        "fecha": "2025-08-08 18:22:31"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "uuu",
+        "fecha": "2025-08-08 18:15:24"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "unah",
+        "fecha": "2025-08-08 18:10:37"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "ggg",
+        "fecha": "2025-08-08 18:06:22"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "JJJ",
+        "fecha": "2025-08-08 17:56:25"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "Finca SUr",
+        "fecha": "2025-08-08 16:46:13"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "Finca SUr",
+        "fecha": "2025-08-08 16:26:59"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "Finca SUr",
+        "fecha": "2025-08-08 16:17:40"
+    },
+    {
+        "especie": "tilapia",
+        "cantidad": 1,
+        "destino": "Desconocido",
+        "fecha": "2025-08-08 15:21:01"
+    }
+]

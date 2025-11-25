@@ -1,0 +1,74 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Listado de Peces</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white text-center">
+      <h2>🐟 Listado de Peces</h2>
+    </div>
+    <div class="card-body">
+      {% if peces %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped align-middle text-center">
+            <thead class="table-dark">
+              <tr>
+                <th>Especie</th>
+                <th>Edad</th>
+                <th>Peso</th>
+                <th>Estanque</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for pez in peces %}
+              <tr>
+                <td>{{ pez.especie }}</td>
+                <td>{{ pez.edad }}</td>
+                <td>{{ pez.peso }} g</td>
+                <td>{{ pez.estanque.nombre }}</td>
+                <td>
+                  {% if pez.estado == "Muerto" %}
+                    <span class="badge bg-danger">Muerto</span>
+                  {% elif pez.estado == "Listo para exportar" %}
+                    <span class="badge bg-success">Vivo</span>
+                    <span class="badge bg-warning text-dark">Listo para exportar</span>
+                  {% elif pez.estado == "Exportado" %}
+                    <span class="badge bg-info text-dark">Exportado</span>
+                  {% else %}
+                    <span class="badge bg-success">{{ pez.estado }}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{% url 'editarPez' pez.id %}" class="btn btn-sm btn-warning">Editar</a>
+                  <a href="{% url 'eliminarPez' pez.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                  {% if pez.estado == "Listo para exportar" %}
+                    <a href="{% url 'marcar_para_exportacion' pez.id %}" class="btn btn-sm btn-primary">📦 Exportar</a>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted text-center">No hay peces registrados en el sistema.</p>
+      {% endif %}
+
+      <div class="text-center mt-4">
+        <a href="{% url 'menuPrincipal' %}" class="btn btn-secondary">Volver al Menú</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

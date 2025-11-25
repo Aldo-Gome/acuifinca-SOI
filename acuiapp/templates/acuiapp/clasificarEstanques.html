@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión por Tipo de Agua - Acuifinca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .section-title {
+            color: #0077b6;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px #b0bec5;
+        }
+        .card-custom {
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .card-header-custom {
+            font-weight: bold;
+            text-align: center;
+            border-radius: 12px 12px 0 0;
+        }
+        .dulce-header {
+            background-color: #a5d6a7;
+            color: #2e7d32;
+        }
+        .salada-header {
+            background-color: #90caf9;
+            color: #1565c0;
+        }
+        .form-section {
+            background-color: #ffffffcc;
+            padding: 30px;
+            border-radius: 12px;
+        }
+        .btn-custom {
+            background-color: #00796b;
+            color: white;
+            font-weight: 500;
+        }
+        .badge-custom {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            font-size: 0.85rem;
+        }
+        .alert-icon {
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <h2 class="text-center mb-5 section-title">Gestión por Tipo de Agua</h2>
+
+        <!-- 🌱 Formulario estilizado -->
+        <div class="form-section mb-5 card-custom">
+            <h4 class="text-center text-success mb-4">Agregar Nuevo Estanque</h4>
+
+            {% if messages %}
+              {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} text-center">
+                    {{ message }}
+                </div>
+              {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="text-center">
+                    <button type="submit" class="btn btn-custom px-4">Guardar Estanque</button>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="{% url 'menuPrincipal' %}" class="btn btn-outline-secondary px-4">Volver al Menú</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- 💧 Listado de estanques por tipo de agua -->
+        <div class="row">
+            <!-- Agua Dulce -->
+            <div class="col-md-6 mb-4">
+                <div class="card card-custom h-100">
+                    <div class="card-header card-header-custom dulce-header">
+                        🌿 Estanques de Agua Dulce
+                    </div>
+                    <div class="card-body">
+                        {% for estanque in dulce %}
+                            <div class="alert alert-success d-flex justify-content-between align-items-center mb-2">
+                                <span><span class="alert-icon">💧</span>{{ estanque.nombre }}</span>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge badge-custom text-success me-2">Agua Dulce</span>
+                                    <a href="{% url 'eliminar_estanque' estanque.id %}"
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('¿Estás seguro de que deseas eliminar este estanque?');">
+                                       🗑
+                                    </a>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted">No hay estanques de agua dulce registrados.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agua Salada -->
+            <div class="col-md-6 mb-4">
+                <div class="card card-custom h-100">
+                    <div class="card-header card-header-custom salada-header">
+                        🌊 Estanques de Agua Salada
+                    </div>
+                    <div class="card-body">
+                        {% for estanque in salada %}
+                            <div class="alert alert-primary d-flex justify-content-between align-items-center mb-2">
+                                <span><span class="alert-icon">🌊</span>{{ estanque.nombre }}</span>
+                                <div class="d-flex align-items-center">
+                                    <span class="badge badge-custom text-primary me-2">Agua Salada</span>
+                                    <a href="{% url 'eliminar_estanque' estanque.id %}"
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('¿Estás seguro de que deseas eliminar este estanque?');">
+                                       🗑
+                                    </a>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted">No hay estanques de agua salada registrados.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Ignorar entorno virtual (MUY IMPORTANTE)
+venv/
+
+# Ignorar archivos compilados de Python
+__pycache__/
+*.pyc
+
+# Ignorar base de datos local (si usaras sqlite)
+db.sqlite3
+
+# Ignorar archivos estáticos recolectados (se generan solos)
+staticfiles/
+
+# Ignorar archivos multimedia subidos por usuarios (opcional)
+media/
+
+# Archivos del sistema
+.DS_Store

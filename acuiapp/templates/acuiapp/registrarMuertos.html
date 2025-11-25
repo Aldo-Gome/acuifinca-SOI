@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registrar pez muerto</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+      color: #333;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: white;
+      padding: 30px 35px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 360px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #0277bd;
+      font-weight: 700;
+      font-size: 26px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: #01579b;
+    }
+    select, textarea {
+      width: 100%;
+      padding: 12px 15px;
+      font-size: 16px;
+      border: 2px solid #81d4fa;
+      border-radius: 8px;
+      background: #e1f5fe;
+      color: #01579b;
+      outline: none;
+      transition: border-color 0.3s ease;
+      margin-bottom: 25px;
+    }
+    select:focus, textarea:focus {
+      border-color: #0288d1;
+      background: #bbdefb;
+    }
+    button {
+      width: 100%;
+      padding: 12px 0;
+      background-color: #0288d1;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(2,136,209,0.5);
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #01579b;
+    }
+    a.back-link {
+      display: inline-block;
+      margin-top: 20px;
+      text-align: center;
+      width: 100%;
+      font-weight: 600;
+      color: #0288d1;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a.back-link:hover {
+      color: #01579b;
+      text-decoration: underline;
+    }
+    .hidden {
+      display: none;
+    }
+    @media (max-width: 400px) {
+      .form-container {
+        width: 90%;
+        padding: 25px 20px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      select, textarea, button {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Registrar pez muerto</h2>
+    <form method="post">
+      {% csrf_token %}
+      
+      <label for="pezId">Selecciona un pez:</label>
+      <select name="pezId" id="pezId" required>
+        <option value="" disabled selected>-- Elige un pez --</option>
+        {% for pez in peces %}
+          <option value="{{ pez.id }}">{{ pez.especie }} - {{ pez.estanque.nombre }}</option>
+        {% endfor %}
+      </select>
+
+      <div id="motivoContainer" class="hidden">
+        <label for="motivo">Motivo de la muerte:</label>
+        <select name="motivo" id="motivo" required>
+          <option value="" disabled selected>-- Selecciona motivo --</option>
+          {% for clave, valor in motivos.items %}
+            <option value="{{ clave }}">{{ valor }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button type="submit">Registrar muerte</button>
+    </form>
+    <a href="{% url 'menuPrincipal' %}" class="back-link">← Volver al menú</a>
+  </div>
+
+  <script>
+    const pezSelect = document.getElementById('pezId');
+    const motivoContainer = document.getElementById('motivoContainer');
+
+    pezSelect.addEventListener('change', function () {
+      if (this.value) {
+        motivoContainer.classList.remove('hidden');
+      } else {
+        motivoContainer.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

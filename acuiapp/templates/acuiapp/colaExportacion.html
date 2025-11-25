@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cola de Exportación por Prioridad - Acuifinca</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #ffffff;
+      font-family: 'Segoe UI', sans-serif;
+      color: #01579b;
+    }
+    .section-title {
+      color: #0288d1;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px #81d4fa;
+    }
+    .card-custom {
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      background-color: #ffffffcc;
+    }
+    .table th, .table td {
+      vertical-align: middle;
+    }
+    .table thead th {
+      background-color: #4fc3f7;
+      color: #01579b;
+    }
+    .table tbody tr:hover {
+      background-color: #e1f5fe;
+    }
+    .btn-exportar {
+      background-color: #0288d1;
+      color: white;
+      font-weight: 500;
+      border-radius: 6px;
+    }
+    .btn-exportar:hover {
+      background-color: #01579b;
+    }
+    .form-control-sm {
+      border-radius: 6px;
+    }
+    .badge {
+      font-size: 0.85rem;
+    }
+    .btn-outline-primary {
+      border-radius: 8px;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container py-5">
+  <div class="card card-custom">
+    <div class="card-header text-center">
+      <h2 class="section-title"> Cola de Exportación por Prioridad</h2>
+    </div>
+    <div class="card-body">
+      {% if cola %}
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover text-center">
+            <thead>
+              <tr>
+                <th>Especie</th>
+                <th>Peso (kg)</th>
+                <th>Prioridad</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for pez in cola %}
+              <tr>
+                <td>
+                  {% if pez.especie == "Tilapia" %}
+                    🐠 Tilapia
+                  {% elif pez.especie == "Bagre" %}
+                    🐟 Bagre
+                  {% else %}
+                    {{ pez.especie }}
+                  {% endif %}
+                </td>
+                <td>{{ pez.peso|floatformat:2 }}</td>
+                <td>
+                  {{ pez.prioridad }}
+                  {% if pez.prioridad == 1 %}
+                    <span class="badge bg-warning text-dark ms-1">🥇 Alta</span>
+                  {% elif pez.prioridad == 2 %}
+                    <span class="badge bg-secondary ms-1">🥈 Media</span>
+                  {% elif pez.prioridad == 3 %}
+                    <span class="badge bg-light text-dark ms-1">🥉 Baja</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if pez.estado == "Listo para exportar" %}
+                    <form method="post" action="{% url 'exportar_pez' pez.id %}" class="d-flex justify-content-center align-items-center gap-2">
+                      {% csrf_token %}
+                      <input type="text" name="destino" placeholder="Destino" class="form-control form-control-sm w-auto" required>
+                      <button type="submit" class="btn btn-exportar btn-sm">🚚 Exportar</button>
+                    </form>
+                  {% else %}
+                    <span class="text-muted">No disponible</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="text-muted text-center">No hay peces en la cola de exportación.</p>
+      {% endif %}
+
+      <div class="text-center mt-4">
+        <a href="{% url 'menuPrincipal' %}" class="btn btn-outline-primary">← Volver al Menú Principal</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
